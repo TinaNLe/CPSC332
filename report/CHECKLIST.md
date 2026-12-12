@@ -1,4 +1,4 @@
-# Report checklist (owner: Person 3)
+# Report checklist
 
 The report is **one PDF**, uploaded to Canvas by **Friday 12/18/2026**. Put the sections in this order.
 
@@ -34,7 +34,7 @@ Take these from the **department server**, not a laptop, with the address bar vi
 
 ## 6. Screenshots of sample runs (inputs and outputs)
 Each screenshot should show the value typed in the box and the results under it.
-Make sure **no orange "Preview mode" banner** is showing; that means the page is not using the database yet.
+Make sure **no yellow "Preview mode" banner** is showing; that means the page is not using the database yet.
 - [ ] Professor schedule: a professor who teaches several sections
 - [ ] Grade counts: a section with several different grades
 - [ ] Course sections: a course with several sections

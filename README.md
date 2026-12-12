@@ -2,32 +2,34 @@
 
 A MySQL database and PHP web pages for a university: professors, departments, courses, sections, students and enrollments.
 
-**Report due: Friday 12/18/2026.** Goal: finish the work this weekend (12/12–12/13).
+**Report due: Friday 12/18/2026.**
 
-## Who does what
+## Database
+1. **`sql/01_schema.sql`:** write the `CREATE TABLE` statements from the ER diagram, with every primary key and foreign key. Degrees, prerequisites and minors each need their own table, because there can be several of them. Professor and department refer to each other, since a department's chair is a professor, so add one of those foreign keys afterwards with `ALTER TABLE`.
+2. **`sql/02_data.sql`:** write the sample data. The minimums are **8 students, 2 departments, 3 professors, 4 courses, 6 sections and 20 enrollments**. Make the screenshots interesting: give one course several sections, one professor several sections, one section a spread of grades, and one student several courses. Use made-up SSNs and addresses.
+3. **`sql/03_queries.sql`:** write the 4 queries. Each one uses `?` for the user's input, and must return **exactly these column names** (use `AS`), because the pages read them:
 
-| Person | Part | Files |
-|---|---|---|
-| **Person 1** | Database: relational model, tables, sample data, the 4 queries | `sql/` |
-| **Person 2** | Front end: the web pages, putting them on the server | `web/` |
-| **Person 3** | Report and testing: cover page, diagrams, screenshots, the PDF | `report/` |
+   | Query | Page | Input (`?`) | Columns it must return |
+   |---|---|---|---|
+   | Professors (a) | `professor_schedule.php` | SSN, 9 digits, no dashes | `title, classroom, meeting_days, begin_time, end_time` |
+   | Professors (b) | `grade_distribution.php` | course number, then section number | `grade, num_students`, best grade first |
+   | Students (a) | `course_sections.php` | course number | `section_no, classroom, meeting_days, begin_time, end_time, num_enrolled` |
+   | Students (b) | `student_transcript.php` | campus-wide ID | `course_no, title, grade` |
 
-### Person 1: Database
-1. Open `sql/01_schema.sql`, `02_data.sql` and `03_queries.sql`. Each one lists what's required.
-2. Write the tables from the ER diagram, then the sample data. The minimums are **8 students, 2 departments, 3 professors, 4 courses, 6 sections and 20 enrollments**.
-3. Write the 4 queries. **The output column names in `03_queries.sql` are fixed**, because the pages read those names.
-4. Paste each query into its PHP page where it says `TODO (Person 1)`, or send it to Person 2 to paste in.
-5. Give Person 2 and Person 3 a few real inputs to test with: an SSN, a course and section number, and a campus-wide ID.
+   - Store `begin_time` and `end_time` as `TIME`. The pages display them as "1:30 PM".
+   - To sort grades best-first, use `ORDER BY FIELD(grade, 'A+', 'A', 'A-', ...)`. Sorting alphabetically would put A- before A.
+   - In Students (a), a section with nobody enrolled should still show up with 0. Use a `LEFT JOIN`.
+4. Paste each query into its page as `$sql = '...';`, near the top.
 
-### Person 2: Front end
-The pages are built. Until a query is pasted in, a page shows made-up sample rows under an orange **Preview mode** banner.
+## Web pages
+The pages are built. Until a query is pasted in, a page shows made-up sample rows under a yellow **Preview mode** banner.
 
 1. Copy `web/includes/config.example.php` to `web/includes/config.php` and fill in the team's server account.
 2. Upload everything in `web/` to the server account.
-3. When the queries arrive, paste them in, test each page, and fix anything that breaks.
+3. Paste in the queries, then test each page.
 
-### Person 3: Report and testing
-Work through `report/CHECKLIST.md`. It lists every section of the PDF in order, and every screenshot to take.
+## Report
+`report/CHECKLIST.md` lists every section of the PDF in order, and every screenshot to take.
 
 ## Folder layout
 
@@ -35,7 +37,7 @@ Work through `report/CHECKLIST.md`. It lists every section of the PDF in order, 
 sql/
   01_schema.sql        CREATE TABLE statements (DDL)
   02_data.sql          INSERT statements (sample data)
-  03_queries.sql       the 4 queries and the column names each must return
+  03_queries.sql       the 4 queries
 web/                   upload this folder's contents to the server
   index.php            home page with the 4 search forms
   professor_schedule.php   Professors (a): classes by SSN
@@ -62,6 +64,5 @@ The assignment says only a project that runs **on the server** can get full cred
 
 ## Working together in Git
 - Run `git pull` before you start working.
-- Mostly edit only your own folder, so you don't get merge conflicts.
 - Commit and push often, with a short message saying what changed.
 - Never commit `web/includes/config.php`. `.gitignore` already blocks it.

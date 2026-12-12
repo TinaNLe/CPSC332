@@ -1,6 +1,5 @@
 <?php
 // Shared helpers used by every page.
-// Written to run on older PHP versions too, in case the department server is not up to date.
 
 /** Escape text for safe display in HTML. */
 function h($value)
@@ -43,12 +42,8 @@ function db_connect()
 
 /**
  * Run a prepared SELECT and return array('rows' => [...], 'error' => null|string).
- *
- * $types  is the mysqli type string, e.g. 's' for one string, 'ss' for two.
- * $params is the list of values that replace each ? in $sql, in order.
- *
- * Uses bind_result rather than get_result, so it works even if the server's
- * PHP was built without the mysqlnd driver.
+ * $types is the mysqli type string ('s' per string value); $params fills each ? in order.
+ * Uses bind_result instead of get_result, which some servers do not support.
  */
 function run_query($sql, $types, $params)
 {
@@ -118,12 +113,6 @@ function format_time($value)
 function format_time_range($begin, $end)
 {
     return format_time($begin) . ' – ' . format_time($end);
-}
-
-/** Show only the last 4 digits of an SSN, e.g. '***-**-6789'. */
-function mask_ssn($ssn)
-{
-    return '***-**-' . substr($ssn, -4);
 }
 
 /**
