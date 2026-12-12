@@ -1,0 +1,8 @@
+# Holds the database password. Never commit it.
+web/includes/config.php
+
+# Editor and OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
