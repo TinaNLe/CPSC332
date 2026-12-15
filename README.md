@@ -53,7 +53,7 @@ report/
 
 ## Running it
 
-**On the department server.** You must be on campus Wi-Fi or connected to the VPN.
+**On the department server.** You must be on campus Wi-Fi.
 1. In the team's account, run `sql/01_schema.sql` and then `sql/02_data.sql` in MySQL. The order matters.
 2. Upload the contents of `web/`, plus your filled-in `config.php`, to the folder the account serves web pages from. This is often `public_html`.
 3. Open `index.php` in a browser.
