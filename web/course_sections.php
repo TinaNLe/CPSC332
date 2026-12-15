@@ -3,7 +3,14 @@
 require_once 'includes/functions.php';
 require_once 'includes/forms.php';
 
-$sql = '';
+$sql = '
+    SELECT S.SectionNo AS section_no, S.Classroom AS classroom, S.MeetingDays AS meeting_days,
+           S.BeginTime AS begin_time, S.EndTime AS end_time, COUNT(E.CWID) AS num_enrolled
+    FROM SECTION S
+    LEFT JOIN ENROLLMENT E ON E.CourseNo = S.CourseNo AND E.SectionNo = S.SectionNo
+    WHERE S.CourseNo = ?
+    GROUP BY S.CourseNo, S.SectionNo, S.Classroom, S.MeetingDays, S.BeginTime, S.EndTime
+    ORDER BY S.SectionNo';
 
 // Sample rows shown while $sql is empty.
 $preview_rows = array(
