@@ -9,10 +9,8 @@
 <body>
 <header class="site-header">
     <div class="wrap">
-        <a class="brand" href="index.php">University Database</a>
+        <a class="brand" href="index.html">University Database</a>
     </div>
 </header>
 <main class="wrap">
-<?php if (basename($_SERVER['PHP_SELF']) !== 'index.php'): ?>
-    <a class="back-button" href="index.php">&larr; Back</a>
-<?php endif; ?>
+    <a class="back-button" href="index.html">&larr; Back</a>

@@ -1,12 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>University Database</title>
-<!-- The server requires index.html as the default page; the project itself starts at index.php. -->
-<meta http-equiv="refresh" content="0; url=index.php">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home · University Database</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<p><a href="index.php">Open the University Database project</a></p>
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="index.html">University Database</a>
+    </div>
+</header>
+<main class="wrap">
+
+<h1 class="site-title">University Database</h1>
+
+<!-- These forms are also in includes/forms.php, which the results pages use: change both together. -->
+<div class="roles">
+    <section class="role">
+        <h2 class="role-title">Students</h2>
+        <div class="tool">
+            <h3>Sections of a course</h3>
+            <form class="search" action="course_sections.php" method="get">
+                <label for="cs-course">Course number</label>
+                <div class="field-row">
+                    <input type="text" id="cs-course" name="course" value=""
+                           placeholder="e.g. 332" autocomplete="off" required>
+                    <button type="submit">Show sections</button>
+                </div>
+            </form>
+        </div>
+        <div class="tool">
+            <h3>Courses and grades</h3>
+            <form class="search" action="student_transcript.php" method="get">
+                <label for="cwid">Campus-wide ID</label>
+                <div class="field-row">
+                    <input type="text" id="cwid" name="cwid" value=""
+                           placeholder="e.g. 888123456" autocomplete="off" required>
+                    <button type="submit">Show courses</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="role">
+        <h2 class="role-title">Professors</h2>
+        <div class="tool">
+            <h3>Class schedule</h3>
+            <form class="search" action="professor_schedule.php" method="get">
+                <label for="ssn">Professor's Social Security number</label>
+                <div class="field-row">
+                    <input type="text" id="ssn" name="ssn" value=""
+                           placeholder="123-45-6789" inputmode="numeric" autocomplete="off" required>
+                    <button type="submit">Show classes</button>
+                </div>
+            </form>
+        </div>
+        <div class="tool">
+            <h3>Grade counts</h3>
+            <form class="search" action="grade_distribution.php" method="get">
+                <div class="field-pair">
+                    <div>
+                        <label for="gd-course">Course number</label>
+                        <input type="text" id="gd-course" name="course" value=""
+                               placeholder="e.g. 332" autocomplete="off" required>
+                    </div>
+                    <div>
+                        <label for="gd-section">Section number</label>
+                        <input type="text" id="gd-section" name="section" value=""
+                               placeholder="e.g. 1" autocomplete="off" required>
+                    </div>
+                </div>
+                <button type="submit">Count grades</button>
+            </form>
+        </div>
+    </section>
+</div>
+
+</main>
 </body>
 </html>

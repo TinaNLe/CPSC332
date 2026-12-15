@@ -39,7 +39,7 @@ sql/
   02_data.sql          INSERT statements (sample data)
   03_queries.sql       the 4 queries
 web/                   upload this folder's contents to the server
-  index.php            home page with the 4 search forms
+  index.html           home page with the 4 search forms (plain HTML, as the server requires)
   professor_schedule.php   Professors (a): classes by SSN
   grade_distribution.php   Professors (b): grade counts for a course section
   course_sections.php      Students (a): sections of a course, with enrollment
@@ -57,8 +57,8 @@ report/
 
 **On the department server.** You must be on campus Wi-Fi.
 1. In the team's account, run `sql/01_schema.sql` and then `sql/02_data.sql` in MySQL. The order matters.
-2. Upload the contents of `web/`, plus your filled-in `config.php`, to the folder the account serves web pages from. This is often `public_html`.
-3. Open `index.php` in a browser.
+2. Upload the contents of `web/`, plus your filled-in `config.php`, to the folder the account serves web pages from. On the ECS server this is `~/homepage`.
+3. Open https://ecs.fullerton.edu/~cs332gXX (your account number) in a browser.
 
 The assignment says only a project that runs **on the server** can get full credit. A project that can't be tested there gets at most 80%.
 
