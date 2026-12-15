@@ -3,7 +3,12 @@
 require_once 'includes/functions.php';
 require_once 'includes/forms.php';
 
-$sql = '';
+$sql = '
+    SELECT E.CourseNo AS course_no, C.CTitle AS title, E.Grade AS grade
+    FROM ENROLLMENT E
+    JOIN COURSE C ON C.CourseNo = E.CourseNo
+    WHERE E.CWID = ?
+    ORDER BY E.CourseNo';
 
 // Sample rows shown while $sql is empty.
 $preview_rows = array(
