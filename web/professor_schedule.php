@@ -3,7 +3,13 @@
 require_once 'includes/functions.php';
 require_once 'includes/forms.php';
 
-$sql = '';
+$sql = '
+    SELECT C.CTitle AS title, S.Classroom AS classroom, S.MeetingDays AS meeting_days,
+           S.BeginTime AS begin_time, S.EndTime AS end_time
+    FROM SECTION S
+    JOIN COURSE C ON C.CourseNo = S.CourseNo
+    WHERE S.ProfSSN = ?
+    ORDER BY S.CourseNo, S.SectionNo';
 
 // Sample rows shown while $sql is empty.
 $preview_rows = array(
