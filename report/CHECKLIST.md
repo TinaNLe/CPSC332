@@ -8,9 +8,10 @@ The report is **one PDF**, uploaded to Canvas by **Friday 12/18/2026**. Put the 
 - [ ] The server account that holds the project (only one account needs it)
 
 ## 2. ER diagram
-- [ ] The team's ER diagram (already done; save a copy in this folder)
+- [ ] The team's ER diagram: `report/er_diagram.png`
 
 ## 3. Relational model
+- [ ] Use `report/relational_model.png`
 - [ ] Every table with its attributes
 - [ ] Primary keys clearly marked (e.g. underlined)
 - [ ] Foreign keys clearly marked, with arrows to the keys they reference (like Fig. 9.2 in the textbook)
