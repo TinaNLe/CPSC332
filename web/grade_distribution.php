@@ -3,7 +3,12 @@
 require_once 'includes/functions.php';
 require_once 'includes/forms.php';
 
-$sql = '';
+$sql = '
+    SELECT Grade AS grade, COUNT(*) AS num_students
+    FROM ENROLLMENT
+    WHERE CourseNo = ? AND SectionNo = ?
+    GROUP BY Grade
+    ORDER BY FIELD(Grade, \'A+\',\'A\',\'A-\',\'B+\',\'B\',\'B-\',\'C+\',\'C\',\'C-\',\'D+\',\'D\',\'D-\',\'F\')';
 
 // Sample rows shown while $sql is empty.
 $preview_rows = array(
